@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Bloom Digital Studio — Social Media & Web Design Agency</title>
+  <meta name="description" content="Social Bloom Digital Studio helps small businesses and shops build a big online presence with Instagram, TikTok, custom websites, branding, and business email." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Outfit (Headings) & Plus Jakarta Sans (Body/UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Outfit"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            midnight: '#0F172A',
+            midnightLight: '#1E293B',
+            alabaster: '#FAFAFA',
+            slateTint: '#F1F5F9',
+            coral: {
+              DEFAULT: '#E11D48',
+              hover: '#BE123C',
+            },
+            amberGold: '#F59E0B',
+          },
+          boxShadow: {
+            soft: '0 10px 40px -10px rgba(15, 23, 42, 0.08)',
+            glow: '0 16px 40px -10px rgba(225, 29, 72, 0.35)',
+            cardHover: '0 20px 50px -12px rgba(15, 23, 42, 0.14)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle frosted glass navbar */
+    .glass-nav {
+      background: rgba(250, 250, 250, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Subtle dot grid background pattern for hero */
+    .bg-dot-grid {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Gentle pulse animation for floating WhatsApp button */
+    @keyframes softPulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .wa-pulse {
+      animation: softPulse 2.4s infinite;
+    }
+
+    /* Smooth card lift on hover */
+    .lift-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    }
+    .lift-card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-midnight font-sans antialiased selection:bg-coral selection:text-white">
+
+  <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-midnight flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <!-- Refined floral/geometric SVG logo mark -->
+            <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <ellipse cx="32" cy="17" rx="7" ry="12" fill="#F59E0B" />
+              <ellipse cx="32" cy="17" rx="7" ry="12" fill="#E11D48" transform="rotate(60 32 32)" />
+              <ellipse cx="32" cy="17" rx="7" ry="12" fill="#F59E0B" transform="rotate(120 32 32)" />
+              <ellipse cx="32" cy="17" rx="7" ry="12" fill="#E11D48" transform="rotate(180 32 32)" />
+              <ellipse cx="32" cy="17" rx="7" ry="12" fill="#F59E0B" transform="rotate(240 32 32)" />
+              <ellipse cx="32" cy="17" rx="7" ry="12" fill="#E11D48" transform="rotate(300 32 32)" />
+              <circle cx="32" cy="32" r="8" fill="#FAFAFA" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-display font-extrabold text-xl tracking-tight text-midnight">Social Bloom</span>
+            <span class="block text-[11px] font-semibold uppercase tracking-[0.18em] text-coral">Digital Studio</span>
+          </div>
+        </a>
+
+        <!-- Desktop Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+          <a href="#services" class="hover:text-midnight transition-colors">Services</a>
+          <a href="#deals" class="hover:text-midnight transition-colors">Deals</a>
+          <a href="#packages" class="hover:text-midnight transition-colors">Packages</a>
+          <a href="#rates" class="hover:text-midnight transition-colors">Rates</a>
+          <a href="#process" class="hover:text-midnight transition-colors">Process</a>
+          <a href="#contact" class="hover:text-midnight transition-colors">Contact</a>
+        </nav>
+
+        <!-- Nav CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="https://wa.me/923042436600?text=Hello%21%20I%27d%20like%20to%20bring%20my%20business%20online%20with%20Social%20Bloom%20Digital%20Studio."
+             target="_blank" rel="noopener noreferrer"
+             class="hidden sm:inline-flex items-center gap-2 bg-coral hover:bg-coral-hover text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-glow transition-all hover:scale-[1.03]">
+            <span>WhatsApp Us</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu"
+                  class="md:hidden p-2.5 rounded-xl bg-slateTint text-midnight hover:bg-slate-200 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-5 pt-2 border-t border-slate-200">
+        <div class="flex flex-col space-y-3 text-sm font-semibold text-slate-700">
+          <a href="#services" class="mobile-link px-3 py-2 rounded-lg hover:bg-slateTint">Services</a>
+          <a href="#deals" class="mobile-link px-3 py-2 rounded-lg hover:bg-slateTint">Deals</a>
+          <a href="#packages" class="mobile-link px-3 py-2 rounded-lg hover:bg-slateTint">Packages</a>
+          <a href="#rates" class="mobile-link px-3 py-2 rounded-lg hover:bg-slateTint">Rates</a>
+          <a href="#process" class="mobile-link px-3 py-2 rounded-lg hover:bg-slateTint">Process</a>
+          <a href="#contact" class="mobile-link px-3 py-2 rounded-lg hover:bg-slateTint">Contact</a>
+          <a href="https://wa.me/923042436600?text=Hello%21%20I%27d%20like%20to%20bring%20my%20business%20online%20with%20Social%20Bloom%20Digital%20Studio."
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center gap-2 bg-coral text-white font-bold px-5 py-3 rounded-full mt-2">
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative overflow-hidden bg-dot-grid pt-12 pb-20 lg:pt-20 lg:pb-28">
+    <!-- Decorative background blobs -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-coral/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 -left-24 w-96 h-96 rounded-full bg-amberGold/15 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-bold text-midnight mb-6">
+            <span class="w-2 h-2 rounded-full bg-amberGold animate-pulse"></span>
+            Social Media & Web Design for Growing Shops
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-midnight leading-[1.08] mb-6">
+            Small Shop?<br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-coral via-rose-500 to-amberGold">
+              Big Online Presence.
+            </span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+            You focus on running your business. We handle your Instagram, TikTok, website, and business email.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+            <a href="https://wa.me/923042436600?text=Hello%21%20I%27d%20like%20to%20bring%20my%20shop%20online%20with%20Social%20Bloom%20Digital%20Studio."
+               target="_blank" rel="noopener noreferrer"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-coral hover:bg-coral-hover text-white font-bold px-8 py-4 rounded-full shadow-glow transition-all hover:scale-[1.02]">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.96L0 24l6.33-1.66a11.88 11.88 0 005.73 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.42zM12.07 21.8h-.01a9.9 9.9 0 01-5.04-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.88 9.88 0 01-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 012.9 7c0 5.46-4.45 9.9-9.91 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+              <span>Chat on WhatsApp</span>
+            </a>
+
+            <a href="#deals"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slateTint text-midnight border border-slate-200 font-bold px-8 py-4 rounded-full shadow-sm transition-all">
+              <span>Explore Deals</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Trust Badges Row -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm font-medium text-slate-600">
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Fast Turnaround</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>100% Login Ownership</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Transparent Pricing</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Card -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative mx-auto max-w-lg lg:max-w-none">
+            <!-- Image Frame -->
+            <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-200 aspect-[4/3]">
+              <img
+                src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=85"
+                alt="Social Bloom Digital Studio creative workspace and strategy planning"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://placehold.co/800x600/0F172A/FAFAFA?text=Social+Bloom+Studio';"
+              />
+            </div>
+
+            <!-- Floating Badge 1 (Top Left) -->
+            <div class="hidden sm:flex items-center gap-3 absolute -top-5 -left-5 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl shadow-soft border border-slate-100">
+              <div class="w-10 h-10 rounded-xl bg-amberGold/15 text-amberGold flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-display font-bold text-sm text-midnight leading-none">Fast Turnaround</p>
+                <p class="text-xs text-slate-500 mt-1">Launch ready in days</p>
+              </div>
+            </div>
+
+            <!-- Floating Badge 2 (Bottom Right) -->
+            <div class="hidden sm:flex items-center gap-3 absolute -bottom-5 -right-5 bg-midnight text-white p-4 rounded-2xl shadow-xl border border-slate-700/60">
+              <div class="w-10 h-10 rounded-xl bg-coral/20 text-coral flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-display font-bold text-sm leading-none">Full Ownership</p>
+                <p class="text-xs text-slate-300 mt-1">You keep every login</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SERVICES SECTION ==================== -->
+  <section id="services" class="py-20 bg-white border-y border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-coral">What We Do</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-midnight mt-2 mb-4">
+          Everything your shop needs to shine online
+        </h2>
+        <p class="text-slate-600">
+          From setting up your social profiles to designing a responsive website, we give your brand a polished, trustworthy digital home.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Service 1 -->
+        <div class="lift-card bg-slateTint rounded-3xl p-7 border border-slate-200/70 hover:border-coral/40 hover:shadow-cardHover">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-coral text-white flex items-center justify-center mb-5 shadow-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-midnight mb-2">Instagram Page</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Account setup, optimized bio, highlights, and profile branding.</p>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="lift-card bg-slateTint rounded-3xl p-7 border border-slate-200/70 hover:border-coral/40 hover:shadow-cardHover">
+          <div class="w-12 h-12 rounded-2xl bg-midnight text-white flex items-center justify-center mb-5 shadow-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-midnight mb-2">TikTok Page</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Business account setup and launch video content plan.</p>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="lift-card bg-slateTint rounded-3xl p-7 border border-slate-200/70 hover:border-coral/40 hover:shadow-cardHover">
+          <div class="w-12 h-12 rounded-2xl bg-amberGold text-white flex items-center justify-center mb-5 shadow-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-midnight mb-2">Page Management</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Consistent posts, engaging captions, and monthly content.</p>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="lift-card bg-slateTint rounded-3xl p-7 border border-slate-200/70 hover:border-coral/40 hover:shadow-cardHover">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center mb-5 shadow-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-midnight mb-2">Custom Website</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Responsive, fast websites built for both mobile and desktop.</p>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="lift-card bg-slateTint rounded-3xl p-7 border border-slate-200/70 hover:border-coral/40 hover:shadow-cardHover">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center mb-5 shadow-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-midnight mb-2">Business Email</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Clean, professional email address tailored to your brand.</p>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="lift-card bg-slateTint rounded-3xl p-7 border border-slate-200/70 hover:border-coral/40 hover:shadow-cardHover">
+          <div class="w-12 h-12 rounded-2xl bg-violet-600 text-white flex items-center justify-center mb-5 shadow-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l7-7 3 3-7 7-3-3z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2 2l7.586 7.586" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-midnight mb-2">Logo & Post Design</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Distinctive visual identity crafted for your shop.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURED DEALS SECTION ==================== -->
+  <section id="deals" class="py-20 bg-alabaster">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-coral">One-Time Payment</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-midnight mt-2 mb-4">
+          Signature Launch Deals
+        </h2>
+        <p class="text-slate-600">
+          Get your shop online quickly with our all-in-one starter bundles. No hidden fees.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 items-stretch">
+        <!-- Starter Deal -->
+        <article class="lift-card bg-white rounded-3xl p-8 border border-slate-200 shadow-soft flex flex-col">
+          <h3 class="font-display font-bold text-2xl text-midnight">Starter Deal</h3>
+          <div class="mt-4 mb-6 flex items-baseline gap-2">
+            <span class="font-display font-extrabold text-4xl text-midnight">Rs 3,500</span>
+            <span class="text-sm font-medium text-slate-500">one-time</span>
+          </div>
+          <ul class="space-y-3.5 text-slate-600 text-sm flex-1 mb-8">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Instagram account setup</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Bio & highlights</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>3 post designs</span>
+            </li>
+          </ul>
+          <a href="https://wa.me/923042436600?text=Hello%21%20I%20would%20like%20to%20order%20the%20Starter%20Deal%20%28Rs%203%2C500%29."
+             target="_blank" rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center bg-midnight hover:bg-coral text-white font-bold py-3.5 rounded-full transition-colors">
+            Order Starter Deal
+          </a>
+        </article>
+
+        <!-- Shop Online Deal (Most Popular) -->
+        <article class="lift-card relative bg-midnight text-white rounded-3xl p-8 border-2 border-amberGold shadow-2xl flex flex-col md:-translate-y-3">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amberGold to-orange-500 text-midnight text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-md">
+            Most Popular
+          </div>
+          <h3 class="font-display font-bold text-2xl">Shop Online Deal</h3>
+          <div class="mt-4 mb-6 flex items-baseline gap-2">
+            <span class="font-display font-extrabold text-4xl text-white">Rs 18,000</span>
+            <span class="text-sm font-medium text-slate-300">one-time</span>
+          </div>
+          <ul class="space-y-3.5 text-slate-200 text-sm flex-1 mb-8">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-amberGold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Instagram & TikTok setup</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-amberGold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Business email</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-amberGold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>1-page website</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-amberGold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Logo & 6 post designs</span>
+            </li>
+          </ul>
+          <a href="https://wa.me/923042436600?text=Hello%21%20I%20would%20like%20to%20order%20the%20Shop%20Online%20Deal%20%28Rs%2018%2C000%29."
+             target="_blank" rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center bg-coral hover:bg-coral-hover text-white font-bold py-3.5 rounded-full shadow-glow transition-colors">
+            Order Shop Online Deal
+          </a>
+        </article>
+
+        <!-- Social Duo Deal -->
+        <article class="lift-card bg-white rounded-3xl p-8 border border-slate-200 shadow-soft flex flex-col">
+          <h3 class="font-display font-bold text-2xl text-midnight">Social Duo Deal</h3>
+          <div class="mt-4 mb-6 flex items-baseline gap-2">
+            <span class="font-display font-extrabold text-4xl text-midnight">Rs 6,000</span>
+            <span class="text-sm font-medium text-slate-500">one-time</span>
+          </div>
+          <ul class="space-y-3.5 text-slate-600 text-sm flex-1 mb-8">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Instagram setup</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>TikTok setup</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Business email</span>
+            </li>
+          </ul>
+          <a href="https://wa.me/923042436600?text=Hello%21%20I%20would%20like%20to%20order%20the%20Social%20Duo%20Deal%20%28Rs%206%2C000%29."
+             target="_blank" rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center bg-midnight hover:bg-coral text-white font-bold py-3.5 rounded-full transition-colors">
+            Order Social Duo Deal
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MONTHLY PACKAGES SECTION ==================== -->
+  <section id="packages" class="py-20 bg-slateTint/70 border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-coral">Ongoing Management</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-midnight mt-2 mb-4">
+          Monthly Growth Packages
+        </h2>
+        <p class="text-slate-600">
+          Stay consistent and attract new customers every week while we handle your content calendar.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 items-stretch">
+        <!-- Basic Monthly -->
+        <article class="lift-card bg-white rounded-3xl p-8 border border-slate-200 shadow-soft flex flex-col">
+          <h3 class="font-display font-bold text-2xl text-midnight">Basic Monthly</h3>
+          <div class="mt-4 mb-6 flex items-baseline gap-1">
+            <span class="font-display font-extrabold text-4xl text-midnight">Rs 8,000</span>
+            <span class="text-sm font-medium text-slate-500">/month</span>
+          </div>
+          <ul class="space-y-3.5 text-slate-600 text-sm flex-1 mb-8">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>1 platform</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>8 posts</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Captions & hashtags</span>
+            </li>
+          </ul>
+          <a href="https://wa.me/923042436600?text=Hello%21%20I%20would%20like%20to%20order%20the%20Basic%20Monthly%20package%20%28Rs%208%2C000%2Fmonth%29."
+             target="_blank" rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center bg-midnight hover:bg-coral text-white font-bold py-3.5 rounded-full transition-colors">
+            Order Basic Monthly
+          </a>
+        </article>
+
+        <!-- Growth Monthly (Best Value) -->
+        <article class="lift-card relative bg-midnight text-white rounded-3xl p-8 border-2 border-coral shadow-2xl flex flex-col md:-translate-y-3">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-coral to-rose-500 text-white text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-md">
+            Best Value
+          </div>
+          <h3 class="font-display font-bold text-2xl">Growth Monthly</h3>
+          <div class="mt-4 mb-6 flex items-baseline gap-1">
+            <span class="font-display font-extrabold text-4xl text-white">Rs 15,000</span>
+            <span class="text-sm font-medium text-slate-300">/month</span>
+          </div>
+          <ul class="space-y-3.5 text-slate-200 text-sm flex-1 mb-8">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-coral shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Instagram & TikTok</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-coral shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>12 posts & 4 reels</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-coral shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Monthly content plan</span>
+            </li>
+          </ul>
+          <a href="https://wa.me/923042436600?text=Hello%21%20I%20would%20like%20to%20order%20the%20Growth%20Monthly%20package%20%28Rs%2015%2C000%2Fmonth%29."
+             target="_blank" rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center bg-coral hover:bg-coral-hover text-white font-bold py-3.5 rounded-full shadow-glow transition-colors">
+            Order Growth Monthly
+          </a>
+        </article>
+
+        <!-- Pro Monthly -->
+        <article class="lift-card bg-white rounded-3xl p-8 border border-slate-200 shadow-soft flex flex-col">
+          <h3 class="font-display font-bold text-2xl text-midnight">Pro Monthly</h3>
+          <div class="mt-4 mb-6 flex items-baseline gap-1">
+            <span class="font-display font-extrabold text-4xl text-midnight">Rs 25,000</span>
+            <span class="text-sm font-medium text-slate-500">/month</span>
+          </div>
+          <ul class="space-y-3.5 text-slate-600 text-sm flex-1 mb-8">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Instagram & TikTok</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>16 posts & 8 reels</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Paid ads management & reporting</span>
+            </li>
+          </ul>
+          <a href="https://wa.me/923042436600?text=Hello%21%20I%20would%20like%20to%20order%20the%20Pro%20Monthly%20package%20%28Rs%2025%2C000%2Fmonth%29."
+             target="_blank" rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center bg-midnight hover:bg-coral text-white font-bold py-3.5 rounded-full transition-colors">
+            Order Pro Monthly
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INDIVIDUAL RATES SECTION ==================== -->
+  <section id="rates" class="py-20 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-coral">Flexible Add-Ons</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-midnight mt-2 mb-3">
+          Individual Rates
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Need just one service? Click any item below to order directly on WhatsApp.
+        </p>
+      </div>
+
+      <div class="bg-slateTint rounded-3xl border border-slate-200 overflow-hidden shadow-soft divide-y divide-slate-200/80">
+        <!-- Row 1 -->
+        <a href="https://wa.me/923042436600?text=Hello%21%20I%20would%20like%20to%20order%20a%20Logo%20Design%20%28Rs%202%2C000%29."
+           target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-between gap-4 px-6 sm:px-8 py-5 hover:bg-white transition-colors group">
+          <div>
+            <p class="font-display font-bold text-lg text-midnight group-hover:text-coral transition-colors">Logo Design</p>
+            <p class="text-xs text-slate-500 mt-0.5">Custom brand mark tailored to your shop</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="font-display font-extrabold text-xl text-midnight whitespace-nowrap">Rs 2,000</span>
+            <svg class="w-5 h-5 text-slate-400 group-hover:text-coral group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+        </a>
+
+        <!-- Row 2 -->
+        <a href="https://wa.me/923042436600?text=Hello%21%20I%20would%20like%20to%20order%20a%20Single%20Post%20Design%20%28Rs%20500%29."
+           target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-between gap-4 px-6 sm:px-8 py-5 hover:bg-white transition-colors group">
+          <div>
+            <p class="font-display font-bold text-lg text-midnight group-hover:text-coral transition-colors">Single Post Design</p>
+            <p class="text-xs text-slate-500 mt-0.5">Eye-catching graphic ready for Instagram or Facebook</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="font-display font-extrabold text-xl text-midnight whitespace-nowrap">Rs 500</span>
+            <svg class="w-5 h-5 text-slate-400 group-hover:text-coral group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+        </a>
+
+        <!-- Row 3 -->
+        <a href="https://wa.me/923042436600?text=Hello%21%20I%20would%20like%20to%20order%20a%201-Page%20Website%20%28Rs%2012%2C000%29."
+           target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-between gap-4 px-6 sm:px-8 py-5 hover:bg-white transition-colors group">
+          <div>
+            <p class="font-display font-bold text-lg text-midnight group-hover:text-coral transition-colors">1-Page Website</p>
+            <p class="text-xs text-slate-500 mt-0.5">Modern landing page for mobile & desktop</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="font-display font-extrabold text-xl text-midnight whitespace-nowrap">Rs 12,000</span>
+            <svg class="w-5 h-5 text-slate-400 group-hover:text-coral group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+        </a>
+
+        <!-- Row 4 -->
+        <a href="https://wa.me/923042436600?text=Hello%21%20I%20would%20like%20to%20order%20a%20Business%20Website%20%28up%20to%205%20pages%20-%20Rs%2025%2C000%29."
+           target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-between gap-4 px-6 sm:px-8 py-5 hover:bg-white transition-colors group">
+          <div>
+            <p class="font-display font-bold text-lg text-midnight group-hover:text-coral transition-colors">Business Website (up to 5 pages)</p>
+            <p class="text-xs text-slate-500 mt-0.5">Complete multi-page site with custom sections</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="font-display font-extrabold text-xl text-midnight whitespace-nowrap">Rs 25,000</span>
+            <svg class="w-5 h-5 text-slate-400 group-hover:text-coral group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+        </a>
+      </div>
+
+      <p class="text-center text-xs sm:text-sm text-slate-500 mt-6">
+        * Note: Domain, hosting, and ad spend are not included in these rates.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== VISUAL GALLERY / STUDIO STRIP ==================== -->
+  <section class="py-16 bg-alabaster">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Gallery Card 1 -->
+        <div class="group relative rounded-3xl overflow-hidden shadow-soft aspect-[4/3] bg-slate-200">
+          <img
+            src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=85"
+            alt="Social media content creation on smartphone"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            onerror="this.src='https://placehold.co/600x450/1E293B/FAFAFA?text=Social+Media';"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-midnight/85 via-midnight/20 to-transparent flex items-end p-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-amberGold">Content</span>
+              <h3 class="font-display font-bold text-xl text-white">Social Media Growth</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Card 2 -->
+        <div class="group relative rounded-3xl overflow-hidden shadow-soft aspect-[4/3] bg-slate-200">
+          <img
+            src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=900&q=85"
+            alt="Modern responsive web design on laptop screen"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            onerror="this.src='https://placehold.co/600x450/1E293B/FAFAFA?text=Web+Design';"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-midnight/85 via-midnight/20 to-transparent flex items-end p-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-amberGold">Development</span>
+              <h3 class="font-display font-bold text-xl text-white">Responsive Web Design</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Card 3 -->
+        <div class="group relative rounded-3xl overflow-hidden shadow-soft aspect-[4/3] bg-slate-200">
+          <img
+            src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=85"
+            alt="Branding and digital strategy planning"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            onerror="this.src='https://placehold.co/600x450/1E293B/FAFAFA?text=Branding+Strategy';"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-midnight/85 via-midnight/20 to-transparent flex items-end p-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-amberGold">Identity</span>
+              <h3 class="font-display font-bold text-xl text-white">Branding & Strategy</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4-STEP PROCESS SECTION ==================== -->
+  <section id="process" class="py-20 bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-coral">Simple & Transparent</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-midnight mt-2 mb-4">
+          Our 4-Step Process
+        </h2>
+        <p class="text-slate-600">
+          Getting started is effortless. Here is how we take your shop from offline to unforgettable.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+        <!-- Step 1 -->
+        <div class="relative bg-slateTint rounded-3xl p-7 border border-slate-200/70">
+          <div class="w-12 h-12 rounded-2xl bg-midnight text-amberGold font-display font-extrabold text-xl flex items-center justify-center mb-5">
+            01
+          </div>
+          <h3 class="font-display font-bold text-lg text-midnight mb-2">Say Hello</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Tell us about your shop and goals on WhatsApp.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="relative bg-slateTint rounded-3xl p-7 border border-slate-200/70">
+          <div class="w-12 h-12 rounded-2xl bg-midnight text-amberGold font-display font-extrabold text-xl flex items-center justify-center mb-5">
+            02
+          </div>
+          <h3 class="font-display font-bold text-lg text-midnight mb-2">Lock the Plan</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Finalize your deal, pricing, and delivery date.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relative bg-slateTint rounded-3xl p-7 border border-slate-200/70">
+          <div class="w-12 h-12 rounded-2xl bg-midnight text-amberGold font-display font-extrabold text-xl flex items-center justify-center mb-5">
+            03
+          </div>
+          <h3 class="font-display font-bold text-lg text-midnight mb-2">Review & Refine</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Review the designs and request any revisions.
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="relative bg-midnight text-white rounded-3xl p-7 border border-midnightLight shadow-xl">
+          <div class="w-12 h-12 rounded-2xl bg-coral text-white font-display font-extrabold text-xl flex items-center justify-center mb-5">
+            04
+          </div>
+          <h3 class="font-display font-bold text-lg mb-2">Go Live</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Your page or website goes live — full login stays with you.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT & FOOTER SECTION ==================== -->
+  <footer id="contact" class="bg-midnight text-white pt-20 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-midnightLight/70 border border-slate-700/70 rounded-3xl p-8 sm:p-12 text-center max-w-4xl mx-auto mb-14 shadow-2xl">
+        <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-amberGold mb-3">Let's Work Together</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl mb-5">
+          Ready to Grow Your Business?
+        </h2>
+        <p class="text-slate-300 max-w-xl mx-auto mb-8">
+          Message us today for a friendly chat about your shop. We reply quickly on WhatsApp and email.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="https://wa.me/923042436600?text=Hello%21%20I%27m%20ready%20to%20grow%20my%20business%20with%20Social%20Bloom%20Digital%20Studio."
+             target="_blank" rel="noopener noreferrer"
+             class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-coral hover:bg-coral-hover text-white font-bold px-8 py-4 rounded-full shadow-glow transition-all">
+            <span>WhatsApp: 0304-2436600</span>
+          </a>
+          <a href="mailto:socialbloom.servicesstudio@gmail.com"
+             class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-7 py-4 rounded-full transition-all break-all">
+            <span>socialbloom.servicesstudio@gmail.com</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+        <div class="flex items-center gap-2.5">
+          <span class="font-display font-bold text-white">Social Bloom Digital Studio</span>
+          <span>•</span>
+          <span>© 2026 All rights reserved.</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="#services" class="hover:text-white transition-colors">Services</a>
+          <a href="#deals" class="hover:text-white transition-colors">Deals</a>
+          <a href="#packages" class="hover:text-white transition-colors">Packages</a>
+          <a href="#rates" class="hover:text-white transition-colors">Rates</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP ACTION BUTTON ==================== -->
+  <a href="https://wa.me/923042436600?text=Hello%21%20I%20would%20like%20more%20information%20about%20Social%20Bloom%20Digital%20Studio."
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Chat with us on WhatsApp"
+     class="fixed right-5 bottom-5 z-50 wa-pulse inline-flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-3.5 rounded-full shadow-2xl transition-transform hover:scale-105">
+    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.96L0 24l6.33-1.66a11.88 11.88 0 005.73 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.42zM12.07 21.8h-.01a9.9 9.9 0 01-5.04-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.88 9.88 0 01-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 012.9 7c0 5.46-4.45 9.9-9.91 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+    <span class="hidden sm:inline text-sm">WhatsApp</span>
+  </a>
+
+  <!-- ==================== SIMPLE MOBILE MENU SCRIPT ==================== -->
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
